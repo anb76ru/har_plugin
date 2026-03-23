@@ -1,22 +1,26 @@
+from har_plugin.har_recorder import HARRecorder
 
-from typing import Literal, Union, Any, Generator, Coroutine, Optional, Pattern
-import pathlib
-from har_plugin.sync_base import ImplToApiMapping
-import asyncio
-import inspect
-import traceback
-import greenlet
-from har_plugin.error import Error
-from har_plugin.sync_api.sync_base import SyncContextManager
-from har_plugin.impl.browser_context import BrowserContext as ChannelOwner
 
-class BrowsingContext(SyncContextManager):
+class BrowsingContext:
     """Работа с браузерными контекстами"""
 
     def __init__(self, driver):
         self.driver = driver
+        self.har_recorder = HARRecorder()
 
-        self.impl_obj = ChannelOwner
+    def route_from_har(self, har,
+            update=True,
+            update_content="embed",
+            update_mode='full'):
+        """"""
+
+        self.har_recorder.route_from_har(
+            har,
+            update=update,
+            update_content=update_content,
+            update_mode=update_mode
+        )
+
 
 
 class Browser:

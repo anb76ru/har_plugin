@@ -1,37 +1,9 @@
-import asyncio
-import json
 import os
+import json
+import asyncio
+from typing import *
 from abc import ABC, abstractmethod
-from typing import (
-    Any,
-    Callable,
-    Dict,
-    Optional,
-    TypedDict,
-    Union,
-)
-
-
-class ErrorPayload(TypedDict, total=False):
-    message: str
-    name: str
-    stack: str
-    value: Optional[Any]
-
-
-class ParsedMessageParams(TypedDict):
-    type: str
-    guid: str
-    initializer: Dict
-
-
-class ParsedMessagePayload(TypedDict, total=False):
-    id: int
-    guid: str
-    method: str
-    params: ParsedMessageParams
-    result: Any
-    error: ErrorPayload
+from har_plugin.impl.helper import ParsedMessagePayload
 
 
 class Transport(ABC):

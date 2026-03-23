@@ -1,22 +1,14 @@
-from typing import Any, Dict, List, Optional, Union
-from har_plugin.map import Map
+from typing import *
+from har_plugin.impl.map import Map
 
 
 API_ATTR = "_pw_api_instance_"
 IMPL_ATTR = "_pw_impl_instance_"
 
-
-class ImplWrapper:
-    def __init__(self, impl_obj: Any) -> None:
-        self._impl_obj = impl_obj
-
-    def __repr__(self) -> str:
-        return self._impl_obj.__repr__()
-
-
 class ImplToApiMapping:
     def __init__(self) -> None:
         self._mapping: Dict[type, type] = {}
+
 
     def from_maybe_impl(
         self, obj: Any, visited: Optional[Map[Any, Union[List, Dict]]] = None
